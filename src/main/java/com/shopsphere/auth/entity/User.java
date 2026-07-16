@@ -16,16 +16,16 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class User extends BaseEntity{
 
-    @Column(length = 100, nullable = false)
+    @Column(length = 50, nullable = false)
     private String firstName;
 
-    @Column( length = 100)
+    @Column( length = 50)
     private String lastName;
 
     @Column( nullable = false, unique = true)
     private String email;
 
-    @Column( nullable = false, unique = true)
+    @Column( nullable = false, unique = true, length = 20)
     private String phoneNumber;
 
     @Column( nullable = false)
