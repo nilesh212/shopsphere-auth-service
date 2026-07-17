@@ -30,7 +30,7 @@ public class User extends BaseEntity{
 
     @Column( nullable = false)
     private String password;
-
+// Below are server-managed fields
     @Builder.Default
     @Column( nullable = false)
     private Boolean isEnabled = true;

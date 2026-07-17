@@ -40,18 +40,21 @@ CREATE TABLE user_roles(
  id BIGSERIAL PRIMARY KEY,
     uuid UUID NOT NULL UNIQUE,
 
-   CONSTRAINT fk_user
-           FOREIGN KEY (user_id)
-           REFERENCES users(id),
-
-    CONSTRAINT fk_role
-    FOREIGN KEY (role_id)
-    REFERENCES roles(id),
+    user_id BIGINT NOT NULL,
+        role_id BIGINT NOT NULL,
 
     created_at TIMESTAMP NOT NULL,
     created_by VARCHAR(100) NOT NULL,
 
     updated_at TIMESTAMP NOT NULL,
-    updated_by VARCHAR(100) NOT NULL
+    updated_by VARCHAR(100) NOT NULL,
+
+    CONSTRAINT fk_user
+               FOREIGN KEY (user_id)
+               REFERENCES users(id),
+
+        CONSTRAINT fk_role
+        FOREIGN KEY (role_id)
+        REFERENCES roles(id)
 )
 

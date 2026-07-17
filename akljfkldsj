@@ -1,0 +1,17 @@
+[33mcommit 37f7c181d6ad3618ffd59e708070586e41d321ed[m[33m ([m[1;36mHEAD -> [m[1;32mfeature/AUTH-2-user-registration[m[33m)[m
+Author: nileshmare1 <nileshmare101@gmail.com>
+Date:   Thu Jul 16 08:07:14 2026 +0530
+
+    AUTH-2: Add initial database schema using Flyway
+
+[33mcommit 4462e53180847c70199265d9f71e56c9b90c18de[m[33m ([m[1;31morigin/feature/AUTH-2-user-registration[m[33m)[m
+Author: nileshmare1 <nileshmare101@gmail.com>
+Date:   Tue Jul 14 07:40:21 2026 +0530
+
+    AUTH-2: User Registration
+
+[33mcommit c5fe598a6707bf0a5e48c519a31d529ca9bb5791[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/develop[m[33m, [m[1;32mmain[m[33m, [m[1;32mdevelop[m[33m)[m
+Author: nileshmare1 <nileshmare101@gmail.com>
+Date:   Sat Jul 11 12:33:12 2026 +0530
+
+    AUTH-1: Bootstrap Authentication Service
