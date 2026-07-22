@@ -12,6 +12,7 @@ import lombok.*;
 @Table(name = "user_roles")
 public class UserRole extends BaseEntity{
 //    @Column(nullable = false)
+// N + 1 Problem
 @ManyToOne(fetch = FetchType.LAZY)
 @JoinColumn(name = "user_id", nullable = false)
     private User user;
