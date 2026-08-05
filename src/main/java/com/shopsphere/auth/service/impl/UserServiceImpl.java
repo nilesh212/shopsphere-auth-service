@@ -5,6 +5,8 @@ import com.shopsphere.auth.dto.request.UserRegistrationRequest;
 import com.shopsphere.auth.entity.Role;
 import com.shopsphere.auth.entity.User;
 import com.shopsphere.auth.entity.UserRole;
+import com.shopsphere.auth.exception.DuplicateEmailException;
+import com.shopsphere.auth.exception.DuplicatePhoneNumberException;
 import com.shopsphere.auth.repository.RoleRepository;
 import com.shopsphere.auth.repository.UserRepository;
 import com.shopsphere.auth.repository.UserRoleRepository;
@@ -45,13 +47,11 @@ public class UserServiceImpl implements UserService {
         StringBuilder response = new StringBuilder();
 
         if(existsEmail){
-            response.append("Email already exists. \n") ;
-            return response.toString();
+            throw new DuplicateEmailException("Email already exists.");
         }
 
         if(existsPhoneNumber){
-            response.append("Phone Number already exists. \n") ;
-            return response.toString();
+            throw new DuplicatePhoneNumberException("Phone Number already exists.");
         }
 
         User user = User.builder()

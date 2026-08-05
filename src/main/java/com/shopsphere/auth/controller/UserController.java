@@ -21,7 +21,7 @@ public class UserController {
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody @Valid UserRegistrationRequest request){
-        log.info("Received registration request for email={}", request.getEmail());
+        log.info("Received registration request for email = {} ", request.getEmail());
         String response = userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

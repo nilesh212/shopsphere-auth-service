@@ -15,12 +15,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
 
-        System.out.println("Security Filter Chain.......");
-
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                                .requestMatchers("/auth/v1/user/register").permitAll()
+                                .requestMatchers("/auth/v1/auth/register").permitAll()
                                 .anyRequest().authenticated()
                         );
 
