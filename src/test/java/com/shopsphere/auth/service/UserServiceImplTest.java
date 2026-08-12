@@ -2,6 +2,7 @@ package com.shopsphere.auth.service;
 
 import com.shopsphere.auth.constants.RoleConstants;
 import com.shopsphere.auth.dto.request.UserRegistrationRequest;
+import com.shopsphere.auth.dto.response.UserRegistrationResponse;
 import com.shopsphere.auth.entity.Role;
 import com.shopsphere.auth.entity.User;
 import com.shopsphere.auth.entity.UserRole;
@@ -84,13 +85,14 @@ public class UserServiceImplTest {
         // Act
         // ============================
 
-        String response = userService.register(request);
+        UserRegistrationResponse response = userService.register(request);
 
         // ============================
         // Assert
         // ============================
 
-        assertEquals("Success",response);
+        assertEquals(savedUser.getUuid(),response.userId());
+        assertEquals("User registered successfully.",response.message());
 
         verify(userRepository).existsByEmail(request.getEmail());
 

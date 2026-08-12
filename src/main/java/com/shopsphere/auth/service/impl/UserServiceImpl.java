@@ -2,6 +2,7 @@ package com.shopsphere.auth.service.impl;
 
 import com.shopsphere.auth.constants.RoleConstants;
 import com.shopsphere.auth.dto.request.UserRegistrationRequest;
+import com.shopsphere.auth.dto.response.UserRegistrationResponse;
 import com.shopsphere.auth.entity.Role;
 import com.shopsphere.auth.entity.User;
 import com.shopsphere.auth.entity.UserRole;
@@ -30,7 +31,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public String register(UserRegistrationRequest request) {
+    public UserRegistrationResponse register(UserRegistrationRequest request) {
         /**
          * Validate the uniqueness of Email and Phone Number.
          * Encrypt password
@@ -73,6 +74,6 @@ public class UserServiceImpl implements UserService {
 
            userRoleRepository.save(userRole);
 
-        return "Success";
+        return new UserRegistrationResponse(user.getUuid(),"User registered successfully.");
     }
 }

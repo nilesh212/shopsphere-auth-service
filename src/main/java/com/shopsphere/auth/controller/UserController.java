@@ -1,6 +1,7 @@
 package com.shopsphere.auth.controller;
 
 import com.shopsphere.auth.dto.request.UserRegistrationRequest;
+import com.shopsphere.auth.dto.response.UserRegistrationResponse;
 import com.shopsphere.auth.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,9 +21,9 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody @Valid UserRegistrationRequest request){
+    public ResponseEntity<UserRegistrationResponse> register(@RequestBody @Valid UserRegistrationRequest request){
         log.info("Received registration request for email = {} ", request.getEmail());
-        String response = userService.register(request);
+        UserRegistrationResponse response = userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }
