@@ -17,16 +17,6 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private ErrorResponse buildErrorResponse( HttpStatus httpStatus, String message, HttpServletRequest request){
-        return ErrorResponse.builder()
-                .message(message)
-                .status(httpStatus.value())
-                .error(httpStatus.getReasonPhrase())
-                .timestamp(OffsetDateTime.now())
-                .path(request.getRequestURI())
-                .build();
-    }
-
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception exception, HttpServletRequest request){
         log.error(
@@ -84,4 +74,15 @@ public class GlobalExceptionHandler {
         String message = exception.getMessage();
         return ResponseEntity.status(HttpStatus.CONFLICT).body(buildErrorResponse( HttpStatus.CONFLICT,message,request));
     }
+
+    private ErrorResponse buildErrorResponse( HttpStatus httpStatus, String message, HttpServletRequest request){
+        return ErrorResponse.builder()
+                .message(message)
+                .status(httpStatus.value())
+                .error(httpStatus.getReasonPhrase())
+                .timestamp(OffsetDateTime.now())
+                .path(request.getRequestURI())
+                .build();
+    }
+
 }

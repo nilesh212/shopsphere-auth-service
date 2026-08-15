@@ -14,6 +14,7 @@ import com.shopsphere.auth.repository.UserRepository;
 import com.shopsphere.auth.repository.UserRoleRepository;
 import com.shopsphere.auth.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,9 +26,8 @@ public class UserServiceImpl implements UserService {
   private final  UserRepository userRepository;
   private final RoleRepository roleRepository;
   private final UserRoleRepository userRoleRepository;
-
-
   private final  PasswordEncoder passwordEncoder;
+
 
     @Override
     @Transactional

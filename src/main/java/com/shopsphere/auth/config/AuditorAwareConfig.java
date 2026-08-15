@@ -8,7 +8,6 @@ import java.util.Optional;
 
 @Configuration
 public class AuditorAwareConfig {
-
     @Bean
     public AuditorAware<String> auditorProvider(){
         return () -> Optional.of("System");
