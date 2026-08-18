@@ -16,6 +16,9 @@ spring:
   flyway:
     enabled: true
 
+jwt:
+  secret: "d7F8kLmN9PqR2sT5uVxYz1234567890AbCdEfGhIjKlMnOpQr"
+  expiration: 2000
 
 logging:
   level:
